@@ -28,7 +28,7 @@ export default function HomePage() {
   return (
     <div ref={containerRef}>
       {/* Hero Section - Clean & Minimal */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16 lg:pt-20">
         {/* Simple gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary to-card/50" />
 
@@ -147,7 +147,7 @@ export default function HomePage() {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}

@@ -46,15 +46,15 @@ export function Header() {
         }`}
         initial={false}
       >
-        <div className="container mx-auto px-4 flex items-center justify-between relative">
+        <div className="container mx-auto px-3 sm:px-4 flex items-center justify-between gap-2 relative">
           {/* Logo */}
-          <Link href="/" className={`text-2xl font-bold tracking-tighter ${isRTL ? 'order-3' : 'order-1'}`}>
+          <Link href="/" className={`text-xl sm:text-2xl font-bold tracking-tighter whitespace-nowrap shrink-0 ${isRTL ? 'order-3' : 'order-1'}`}>
             <span className="text-foreground">SNKR</span>
             <span className="text-accent">VAULT</span>
           </Link>
 
           {/* Desktop Navigation - absolutely centered */}
-          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden lg:flex flex-1 order-2 items-center justify-center gap-5 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -69,18 +69,18 @@ export function Header() {
           </nav>
 
           {/* Icons */}
-          <div className={`flex items-center gap-3 ${isRTL ? 'order-1' : 'order-3'}`}>
+          <div className={`flex items-center gap-0.5 sm:gap-1 shrink-0 ${isRTL ? 'order-1' : 'order-3'}`}>
             <LanguageToggle />
             <button
               onClick={() => setSearchOpen(true)}
-              className="p-2 hover:text-accent transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 hover:text-accent transition-colors cursor-pointer"
               aria-label={translate(language, 'nav.search')}
             >
               <Search className="w-5 h-5" />
             </button>
             <Link
               href="/wishlist"
-              className="p-2 hover:text-accent transition-colors relative"
+              className="p-1.5 sm:p-2 hover:text-accent transition-colors relative"
               aria-label={translate(language, 'nav.wishlist')}
             >
               <Heart className="w-5 h-5" />
@@ -104,14 +104,14 @@ export function Header() {
             </button>
             <Link
               href="/account"
-              className="p-2 hover:text-accent transition-colors hidden md:block"
+              className="p-1.5 sm:p-2 hover:text-accent transition-colors hidden md:block"
               aria-label={translate(language, 'nav.account')}
             >
               <User className="w-5 h-5" />
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden cursor-pointer"
+              className="p-1.5 sm:p-2 lg:hidden cursor-pointer"
               aria-label="Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -128,7 +128,7 @@ export function Header() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: isRTL ? '-100%' : '100%' }}
             transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background md:hidden"
+            className="fixed inset-0 z-40 pt-20 bg-background lg:hidden"
           >
             <div className="flex flex-col items-center justify-center h-full gap-8">
               {navLinks.map((link, i) => (
